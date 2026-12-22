@@ -13,6 +13,7 @@ export default function NotFound() {
       <div className="w-full md:w-3/4">
         <div className="w-full pb-[43%] relative">
           <iframe
+            title="Animation for the missing page"
             src="https://giphy.com/embed/3o7aTskHEUdgCQAXde"
             width="100%"
             height="100%"

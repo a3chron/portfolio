@@ -2,30 +2,21 @@
 
 import { useEffect } from "react";
 
+const setFavicon = (href: string) => {
+  const link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
+  if (link) link.href = href;
+};
+
+// Greys out the favicon while the tab isn't focused.
 const ToggleFavicon = () => {
-  const handleFaviconBlur = () => {
-    const link: HTMLAnchorElement | null =
-      document.querySelector("link[rel~='icon']");
-    if (link) {
-      link.href = "/favicon.png";
-    }
-  };
-
-  const handleFaviconFocus = () => {
-    const link: HTMLAnchorElement | null =
-      document.querySelector("link[rel~='icon']");
-    if (link) {
-      link.href = "/a3-active.png";
-    }
-  };
-
   useEffect(() => {
-    window.addEventListener("blur", () => handleFaviconBlur());
-    window.addEventListener("focus", () => handleFaviconFocus());
-
+    const onBlur = () => setFavicon("/favicon.png");
+    const onFocus = () => setFavicon("/a3-active.png");
+    window.addEventListener("blur", onBlur);
+    window.addEventListener("focus", onFocus);
     return () => {
-      window.removeEventListener("blur", () => handleFaviconBlur());
-      window.removeEventListener("focus", () => handleFaviconFocus());
+      window.removeEventListener("blur", onBlur);
+      window.removeEventListener("focus", onFocus);
     };
   }, []);
   return null;

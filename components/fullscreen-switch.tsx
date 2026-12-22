@@ -18,37 +18,17 @@ const FullScreenSwitch = () => {
     }
   };
 
-  const handleFullScreenChange = () => {
-    if (typeof document !== "undefined") {
-      if (!document.fullscreenElement) {
-        setIsFullScreen(false);
-      } else {
-        setIsFullScreen(true);
-      }
-    }
-  };
-
   useEffect(() => {
-    if (typeof document !== "undefined") {
-      document.addEventListener("fullscreenchange", handleFullScreenChange);
-
-      return () => {
-        document.removeEventListener(
-          "fullscreenchange",
-          handleFullScreenChange,
-        );
-      };
-    }
-  }, []);
-
-  useEffect(() => {
-    if (typeof document !== "undefined") {
-      setIsFullScreen(!!document.fullscreenElement);
-    }
+    const update = () => setIsFullScreen(!!document.fullscreenElement);
+    update();
+    document.addEventListener("fullscreenchange", update);
+    return () => document.removeEventListener("fullscreenchange", update);
   }, []);
 
   return (
     <button
+      type="button"
+      aria-label="Toggle fullscreen"
       onClick={handleFullScreen}
       className="bg-transparent cursor-pointer border-2 border-sapphire/60 hover:border-sapphire text-sapphire/60 hover:text-sapphire font-bold p-2 rounded-lg duration-500"
     >

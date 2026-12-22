@@ -39,6 +39,8 @@ const Navigation = ({ className }: { className?: string }) => {
         </Link>
         <div>
           {menuOpen && (
+            // biome-ignore lint/a11y/noStaticElementInteractions: a shortcut, the menu button closes it as well
+            // biome-ignore lint/a11y/useKeyWithClickEvents: same
             <div
               onClick={() => setMenuOpen(false)}
               className="z-30 bg-transparent backdrop-blur-xl fixed left-0 top-0 w-screen h-screen flex md:hidden items-center justify-center"
@@ -68,12 +70,15 @@ const Navigation = ({ className }: { className?: string }) => {
               </li>
             ))}
           </ul>
-          <div
+          <button
+            type="button"
+            aria-label="Menu"
+            aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prevBool) => !prevBool)}
             className="z-40 sticky block md:hidden bg-mantle p-4 cursor-pointer rounded-xl text-text hover:text-hover duration-500"
           >
             {menuOpen ? <X /> : <Menu />}
-          </div>
+          </button>
         </div>
       </div>
     </nav>

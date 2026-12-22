@@ -89,7 +89,7 @@ export default function SectionScroller({
             return (
               <button
                 type="button"
-                key={index}
+                key={sectionNames[index]}
                 onClick={() => scrollToSection(index)}
                 aria-current={active ? "true" : undefined}
                 // Padding instead of a gap between rows: the rows touch, so moving
@@ -119,7 +119,11 @@ export default function SectionScroller({
           })}
         </nav>
         {sections.map((section, index) => (
-          <div id={`section-${index}`} key={index} className="w-dvw">
+          <div
+            id={`section-${index}`}
+            key={sectionNames[index]}
+            className="w-dvw"
+          >
             {section}
           </div>
         ))}

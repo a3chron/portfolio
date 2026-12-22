@@ -24,6 +24,9 @@ export default function RSSLinks() {
 
   return (
     <div className="absolute hidden md:block z-10 right-2 bottom-14 overflow-hidden pt-9">
+      {/* Clicks on the buttons inside bubble up and toggle the list. */}
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: the buttons are what's interactive */}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard clicks on them bubble up too */}
       <div
         title="Click to copy rss link"
         onClick={() => setIsOpen((prevBool) => !prevBool)}
@@ -40,20 +43,22 @@ export default function RSSLinks() {
         {isOpen ? (
           <ul className="space-y-2 p-2 px-4">
             {links.map((link) => (
-              <li
-                onClick={() => copyToClipboard(link.url)}
-                key={link.url}
-                className="cursor-pointer flex items-center gap-2"
-              >
-                <link.icon size={12} />
-                {link.name}
+              <li key={link.url}>
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard(link.url)}
+                  className="cursor-pointer flex items-center gap-2"
+                >
+                  <link.icon size={12} />
+                  {link.name}
+                </button>
               </li>
             ))}
           </ul>
-        ) : copied ? (
-          <Check />
         ) : (
-          <RssIcon />
+          <button type="button" aria-label="Show feed links" className="block">
+            {copied ? <Check /> : <RssIcon />}
+          </button>
         )}
       </div>
     </div>

@@ -1,14 +1,14 @@
 "use client";
 
 import { ThumbsDown, ThumbsUp } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 const ThumbsUpDown = ({ articleSlug }: { articleSlug: string }) => {
   const [likes, setLikes] = useState(0);
   const [dislikes, setDislikes] = useState(0);
   const [alreadyVoted, setAlreadyVoted] = useState(true);
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     const response = await fetch(`/api/get-likes/${articleSlug}`);
     if (!response.ok) {
       console.error("failed to fetch likes");
@@ -17,11 +17,11 @@ const ThumbsUpDown = ({ articleSlug }: { articleSlug: string }) => {
       setLikes(data.likes);
       setDislikes(data.dislikes);
     }
-  };
+  }, [articleSlug]);
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [fetchData]);
 
   useEffect(() => {
     const votedStorage = localStorage.getItem(`voted-${articleSlug}`);
@@ -52,6 +52,8 @@ const ThumbsUpDown = ({ articleSlug }: { articleSlug: string }) => {
     <div className="w-fit h-fit flex flex-row items-center justify-center gap-4 pb-12">
       <div className="w-fit h-fit flex flex-col items-end justify-center gap-2">
         <button
+          type="button"
+          aria-label="Like"
           onClick={like}
           className={`${
             alreadyVoted
@@ -65,6 +67,8 @@ const ThumbsUpDown = ({ articleSlug }: { articleSlug: string }) => {
       </div>
       <div className="w-fit h-fit flex flex-col items-start justify-center gap-2">
         <button
+          type="button"
+          aria-label="Dislike"
           onClick={dislike}
           className={`${
             alreadyVoted

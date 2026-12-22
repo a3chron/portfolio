@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-export default function Error({
+export default function ErrorPage({
   error,
   reset,
 }: {
@@ -16,6 +16,7 @@ export default function Error({
         <h2 className="font-bold text-2xl">Something went wrong!</h2>
         <div className="w-full h-fit flex gap-4 items-center justify-center">
           <button
+            type="button"
             onClick={() => reset()}
             className="bg-text hover:bg-subtext p-2 px-4 rounded-lg text-crust font-bold w-full text-center cursor-pointer"
           >
