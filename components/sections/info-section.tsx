@@ -31,11 +31,7 @@ const InfoSection = () => {
       <p className="text-xl md:text-2xl font-semibold mt-12">
         I&apos;m currently pursuing my Bachelor&apos;s degree in Computer
         Science at{" "}
-        <Link
-          href="https://www.tum.de"
-          target="_blank"
-          className="underline"
-        >
+        <Link href="https://www.tum.de" target="_blank" className="underline">
           TUM
         </Link>
         .

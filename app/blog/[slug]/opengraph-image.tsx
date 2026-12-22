@@ -1,5 +1,5 @@
-import { allArticles } from "contentlayer/generated";
 import { notFound } from "next/navigation";
+import { allArticles } from "@/lib/content";
 import { OG_CONTENT_TYPE, OG_SIZE, renderArticleOgImage } from "@/lib/og-image";
 
 export const alt = "a3chron blog article";

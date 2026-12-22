@@ -1,8 +1,8 @@
-import type { Article as ArticleType } from "contentlayer/generated";
 import Link from "next/link";
-import readingTime from "reading-time";
 import { HoverItalic } from "@/components/hover-italic";
+import type { Article as ArticleType } from "@/lib/content";
 import { formatDate } from "@/lib/format-date";
+import { readingTime } from "@/lib/reading-time";
 
 type Props = {
   article: ArticleType;
@@ -33,7 +33,7 @@ export const Article: React.FC<Props> = ({ article }) => {
           ) : (
             <span>soon</span>
           )}
-          <span>{readingTime(`${article.body.code}`).text}</span>
+          <span>{readingTime(article.body.raw)}</span>
         </div>
       </article>
     </Link>

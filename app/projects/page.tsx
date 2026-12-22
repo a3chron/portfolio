@@ -1,5 +1,5 @@
-import { allProjects } from "contentlayer/generated";
 import { ProjectCard } from "@/components/project-card";
+import { allProjects } from "@/lib/content";
 import { getRepoStars, starsFor } from "@/lib/github-stars";
 
 export const revalidate = 60;

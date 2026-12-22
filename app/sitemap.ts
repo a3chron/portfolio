@@ -1,5 +1,5 @@
-import { allArticles, allProjects } from "contentlayer/generated";
 import type { MetadataRoute } from "next";
+import { allArticles, allProjects } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://a3chron.dev";

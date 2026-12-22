@@ -32,9 +32,15 @@ export async function GET(request: Request) {
 
   if (error) {
     console.error(error);
-    return NextResponse.json({ msg: "failed to update likes" }, { status: 400 });
+    return NextResponse.json(
+      { msg: "failed to update likes" },
+      { status: 400 },
+    );
   }
 
   const counts = (data ?? {}) as { likes?: number; dislikes?: number };
-  return NextResponse.json({ msg: "updated likes", ...counts }, { status: 201 });
+  return NextResponse.json(
+    { msg: "updated likes", ...counts },
+    { status: 201 },
+  );
 }

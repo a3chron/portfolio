@@ -6,20 +6,21 @@ import {
   TriangleAlertIcon,
 } from "lucide-react";
 import Image from "next/image";
-import { useMDXComponent } from "next-contentlayer2/hooks";
 import * as React from "react";
+import { compileMdx } from "@/lib/compile-mdx";
+import type { Article, Project } from "@/lib/content";
 
-export function clsx(...args: (string | undefined)[]) {
+export function clsx(...args: (string | false | undefined)[]) {
   return args.filter(Boolean).join(" ");
 }
 
 interface MdxProps {
-  code: string;
+  body: (Article | Project)["body"];
   page: "project" | "blog";
 }
 
-export function Mdx({ code, page }: MdxProps) {
-  const Component = useMDXComponent(code);
+export async function Mdx({ body, page }: MdxProps) {
+  const Component = await compileMdx(body);
 
   const components = {
     h1: ({ className, ...props }: { className: string }) => (
@@ -239,7 +240,7 @@ export function Mdx({ code, page }: MdxProps) {
       alt,
       ...props
     }: React.ImgHTMLAttributes<HTMLImageElement>) => (
-      // eslint-disable-next-line @next/next/no-img-element
+      // biome-ignore lint/performance/noImgElement: markdown images have no known size, which next/image needs
       <img
         className={clsx("rounded-xl border-2 border-mantle", className)}
         alt={alt}

@@ -1,10 +1,12 @@
-import { allProjects } from "contentlayer/generated";
 import { notFound } from "next/navigation";
 import { Mdx } from "@/components/mdx";
+import { allProjects } from "@/lib/content";
 import "@/style/mdx.css";
 import type { Metadata } from "next";
 import { ProjectHeader } from "./header";
-export const revalidate = 60;
+
+// Content only changes with a deploy; this keeps `new Date()` in it current.
+export const revalidate = 86400;
 
 type Props = {
   params: Promise<{
@@ -57,7 +59,7 @@ export default async function PostPage({ params }: Props) {
             "px-4 py-12 md:pb-24 mx-auto text-text hover:text-hover duration-1000 text-lg font-bold prose prose-quoteless"
           }
         >
-          <Mdx code={project.body.code} page="project" />
+          <Mdx body={project.body} page="project" />
         </article>
       </div>
     </div>

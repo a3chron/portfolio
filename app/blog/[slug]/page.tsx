@@ -1,6 +1,6 @@
-import { allArticles } from "contentlayer/generated";
 import { notFound } from "next/navigation";
 import { Mdx } from "@/components/mdx";
+import { allArticles } from "@/lib/content";
 import "@/style/mdx.css";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
@@ -8,7 +8,8 @@ import Link from "next/link";
 import FullScreenSwitch from "@/components/fullscreen-switch";
 import ThumbsUpDown from "@/components/thumbs-up-down";
 
-export const revalidate = 60;
+// Content only changes with a deploy; this keeps `new Date()` in it current.
+export const revalidate = 86400;
 
 type Props = {
   params: Promise<{
@@ -122,7 +123,7 @@ export default async function ArticlePage({ params }: Props) {
                 </span>
               </div>
             )}
-            <Mdx code={article.body.code} page="blog" />
+            <Mdx body={article.body} page="blog" />
           </article>
           <div className="h-24 w-full bg-transparent flex flex-col items-center justify-center">
             <ThumbsUpDown articleSlug={article.slug} />

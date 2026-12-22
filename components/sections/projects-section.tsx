@@ -1,6 +1,6 @@
-import { allProjects } from "contentlayer/generated";
 import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
+import { allProjects } from "@/lib/content";
 import { Section } from "./section";
 
 const ProjectsSection = () => {

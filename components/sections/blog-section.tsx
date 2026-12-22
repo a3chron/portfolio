@@ -1,7 +1,7 @@
-import { type Article, allArticles } from "contentlayer/generated";
 import { Calendar } from "lucide-react";
 import Link from "next/link";
 import { HoverItalic } from "@/components/hover-italic";
+import { type Article, allArticles } from "@/lib/content";
 import { formatDate } from "@/lib/format-date";
 import { getSortedArticlesbyDate } from "@/util/utils";
 import { Section } from "./section";

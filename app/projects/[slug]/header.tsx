@@ -1,7 +1,7 @@
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import Link from "next/link";
-import React from "react";
-import type { Project } from "@/.contentlayer/generated";
+import { Github } from "@/components/brand-icons";
+import type { Project } from "@/lib/content";
 
 type HeaderProps = {
   project: Project;

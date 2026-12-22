@@ -54,7 +54,7 @@ export async function GET(request: Request) {
       { status: 200 },
     );
   } catch (e) {
-    console.error("Failed to fetch likes: " + e);
+    console.error("Failed to fetch likes:", e);
     return NextResponse.json(
       {
         likes: -1,

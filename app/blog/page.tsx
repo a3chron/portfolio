@@ -1,8 +1,6 @@
-import { allArticles } from "contentlayer/generated";
 import Link from "next/link";
+import { allArticles } from "@/lib/content";
 import { Article } from "./article";
-
-export const revalidate = 60;
 
 export default async function Blog() {
   const sorted = allArticles

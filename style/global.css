@@ -34,8 +34,8 @@
 
   --font-family-display: var(--font-calsans);
   --font-family-plex:
-    "IBM Plex", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
+    "IBM Plex", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
 
   /* Card titles turning italic on hover (components/hover-italic.tsx).
      16deg = Fraunces' italic angle, so the swap itself doesn't move. */

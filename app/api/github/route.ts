@@ -86,9 +86,9 @@ async function getGitHubStats(): Promise<GitHubStats> {
   const totalForks = repos.reduce((sum, repo) => sum + repo.forks_count, 0);
 
   const languages = new Set(
-    repos
-      .filter((repo) => repo.language !== null && !repo.fork)
-      .map((repo) => repo.language!),
+    repos.flatMap((repo) =>
+      repo.language && !repo.fork ? [repo.language] : [],
+    ),
   );
 
   return {

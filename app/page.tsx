@@ -1,10 +1,9 @@
-import React from "react";
+import SectionScroller from "@/components/section-scroller";
 import BlogSection from "@/components/sections/blog-section";
 import ContactSection from "@/components/sections/contact-section";
 import GithubSection from "@/components/sections/github-section";
 import InfoSection from "@/components/sections/info-section";
 import ProjectsSection from "@/components/sections/projects-section";
-import SectionScroller from "@/components/section-scroller";
 
 // Tells search engines who this site is about, and ties the name to the
 // a3chron handle and the profiles elsewhere.

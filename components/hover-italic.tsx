@@ -55,7 +55,8 @@ export const HoverItalic = ({ children }: { children: string }) => {
     const width = (italic: boolean) => {
       const probe = document.createElement("span");
       probe.textContent = children;
-      probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap";
+      probe.style.cssText =
+        "position:absolute;visibility:hidden;white-space:nowrap";
       probe.style.font = font(italic);
       probe.style.fontVariationSettings = style.fontVariationSettings;
       document.body.appendChild(probe);

@@ -1,15 +1,8 @@
 "use client";
 
-import {
-  ExternalLink,
-  FilmIcon,
-  Github,
-  KeyboardIcon,
-  Linkedin,
-  LucideBellRing,
-  Mail,
-} from "lucide-react";
+import { ExternalLink, FilmIcon, Mail } from "lucide-react";
 import Link from "next/link";
+import { Github, Linkedin } from "@/components/brand-icons";
 import { HoverItalic } from "@/components/hover-italic";
 import { Section } from "./section";
 

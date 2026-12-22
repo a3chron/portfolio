@@ -1,7 +1,8 @@
-import type { Project } from "contentlayer/generated";
-import { ExternalLink, Github, Star } from "lucide-react";
+import { ExternalLink, Star } from "lucide-react";
 import Link from "next/link";
+import { Github } from "@/components/brand-icons";
 import { HoverItalic } from "@/components/hover-italic";
+import type { Project } from "@/lib/content";
 import { formatDate } from "@/lib/format-date";
 import { fullRepoName } from "@/lib/github-stars";
 
@@ -31,8 +32,7 @@ export const ProjectCard = ({
           {project.active && <span>· active</span>}
           {project.archived && (
             <span>
-              · archived{" "}
-              {/* Either a full date or just a year ("2024"). */}
+              · archived {/* Either a full date or just a year ("2024"). */}
               {project.archived.length === 10
                 ? formatDate(project.archived)
                 : project.archived}

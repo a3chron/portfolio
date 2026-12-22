@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Theme and utilities for @apply, without emitting all of Tailwind twice. */
+@reference "./global.css";
 
 /* Code blocks: the Roast theme (themes/roast.json) sets the sand
    background inline on <pre>; the code itself stays transparent so the

@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { allArticles } from "contentlayer/generated";
+import { allArticles } from "@/lib/content";
 
 /**
  * Server-side Supabase client using the service-role key.
@@ -38,9 +38,7 @@ export function slugFromPath(pathname: string): string | undefined {
   }
 }
 
-const knownArticleSlugs = new Set(
-  allArticles.map((article) => article.slug),
-);
+const knownArticleSlugs = new Set(allArticles.map((article) => article.slug));
 
 /**
  * Whether the given slug belongs to a real article (published or draft — drafts

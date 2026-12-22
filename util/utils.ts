@@ -1,4 +1,4 @@
-import type { Article } from "contentlayer/generated";
+import type { Article } from "@/lib/content";
 
 export function getSortedArticlesbyDate(articles: Article[]) {
   const sortedArticles = articles.sort((a, b) => {
